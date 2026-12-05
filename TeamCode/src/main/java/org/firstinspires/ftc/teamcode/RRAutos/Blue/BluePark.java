@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.tuning.RobotGeometry;
 import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 
-@Autonomous (name = "Auto")
+@Autonomous (name = "blue park")
 public class BluePark extends LinearOpMode {
 
     @Override
