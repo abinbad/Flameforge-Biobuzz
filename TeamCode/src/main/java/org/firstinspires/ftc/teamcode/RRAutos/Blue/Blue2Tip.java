@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 
-@Autonomous (name = "Auto")
+@Autonomous (name = "blue 2 tip")
 public class Blue2Tip extends LinearOpMode {
 
     @Override

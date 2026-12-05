@@ -8,13 +8,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake extends InterruptedException {
     private final DcMotor intake;
-    private final CRServo rightIntakeServo;
-    private final CRServo leftIntakeServo;
+    private final CRServo intakeServo;
 
     public Intake(HardwareMap hardwareMap){
         intake = hardwareMap.get(DcMotor.class, "intake");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        intakeServo = hardwareMap.get(CRServo.class, "in_s");
 
 
     }
@@ -22,14 +20,12 @@ public class Intake extends InterruptedException {
     // ---------- Direct control (TeleOp / anywhere) ----------
     public void setIntakePower(double power) { intake.setPower(power); }
     public void setIntakeServoPower(double power) {
-        leftIntakeServo.setPower(power);
-        rightIntakeServo.setPower(power);
+        intakeServo.setPower(power);
     }
 
     public void stop() {
         intake.setPower(0);
-        rightIntakeServo.setPower(0);
-        leftIntakeServo.setPower(0);
+        intakeServo.setPower(0);
     }
 
     // ---------- Road Runner Actions (Auto) ----------

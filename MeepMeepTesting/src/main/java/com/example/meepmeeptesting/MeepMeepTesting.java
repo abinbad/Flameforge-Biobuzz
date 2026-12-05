@@ -23,25 +23,13 @@ public class MeepMeepTesting {
         RoadRunnerBotEntity myBot = new DefaultBotBuilder(meepMeep)
                 .setConstraints(45, 70, 1.5*Math.PI, 1.5*Math.PI, 15)
                 .setColorScheme(new ColorSchemeBlueLight())
-                .setDimensions(16.75, 17.5)
+                .setDimensions(16.75, 18)
                 .setDriveTrainType(DriveTrainType.TANK)
                 .build();
 
 
-         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-62, 12, Math.toRadians(180)))
-//               .stopAndAdd(shoot.close_fire())
-                .lineToX(-36)
-                .turn(Math.toRadians(-90))
-                .splineTo(new Vector2d(-32, 42), Math.toRadians(90), new TranslationalVelConstraint(20))
-                .splineTo(new Vector2d(-46,59.5), Math.toRadians(180))
-//                 .stopAndAdd(intake.startIntake())
-                .lineToX(-61)
-                .waitSeconds(.75)
-//                 .stopAndAdd(intake.stopIntake())
-                .setReversed(true)
-                .splineTo(new Vector2d(0,48), Math.toRadians(0))
-                .splineTo(new Vector2d(46, 52), Math.toRadians(50))
-                .turn(Math.toRadians(180))
+         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-62, -12, Math.toRadians(180)))
+                         .setReversed(true).splineTo(new Vector2d(-48, -59), Math.toRadians(270))
 //                 .stopAndAdd(shoot.soft_fire())
                          .build()
          );
@@ -51,10 +39,24 @@ public class MeepMeepTesting {
                  .setColorScheme(new ColorSchemeRedLight())
                  .build();
 
-//        bot2.runAction(bot2.getDrive().actionBuilder(new Pose2d(0, 0, 0))
-//                //.lineToX(61)
-//                .build()
-//        );
+        bot2.runAction(bot2.getDrive().actionBuilder(new Pose2d(62, -12, 0))
+                //.lineToX(61)
+//                .stopAndAdd(shoot.close_fire())
+                .lineToX(36)
+                .turn(Math.toRadians(-90))
+                .splineTo(new Vector2d(32, -42), Math.toRadians(270), new TranslationalVelConstraint(20))
+                .splineTo(new Vector2d(46,-59.5), Math.toRadians(0))
+//                .stopAndAdd(intake.startIntake())
+                .lineToX(61)
+                .waitSeconds(.75)
+//                .stopAndAdd(intake.stopIntake())
+                .setReversed(true).splineTo(new Vector2d(30,-47), Math.toRadians(150))
+                .setReversed(false).splineTo(new Vector2d(50, -48), Math.toRadians(320),  new TranslationalVelConstraint(20))
+//                .stopAndAdd(shoot.soft_fire())
+                .setReversed(true).splineTo(new Vector2d(0,-42), Math.toRadians(180))
+                .splineTo(new Vector2d(-24, -59), Math.toRadians(270), new TranslationalVelConstraint(60))
+                .build()
+        );
 
         Image img;
         try (InputStream in = MeepMeepTesting.class.getResourceAsStream("/Juice-BIOBUZZ-Dark.png")) {
@@ -71,7 +73,7 @@ public class MeepMeepTesting {
                 .setDarkMode(true)
                 .setBackgroundAlpha(0.95f)
                 .addEntity(myBot)
-//                .addEntity(bot2)
+                .addEntity(bot2)
                 .start();
     }
 }

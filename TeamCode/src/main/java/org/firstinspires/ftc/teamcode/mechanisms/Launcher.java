@@ -18,13 +18,13 @@ public class Launcher extends InterruptedException {
     private final DcMotorEx launcher;
     private final CRServo windmill;
 
-    public static double CLOSE_TARGET_VELOCITY = 1250;
+    public static double CLOSE_TARGET_VELOCITY = 1200;
     public static double CLOSE_MINIMUM_VELOCITY = 1200;
 
     public static double SOFT_TARGET_VELOCITY = 1225;
-    public static double SOFT_MINIMUM_VELOCITY = 1075;
-    public static double WINDMILL_POWER = 1;
-    public static double feedTime = 5;
+    public static double SOFT_MINIMUM_VELOCITY = 1225;
+    public static double WINDMILL_POWER = -1;
+    public static double feedTime = 2.5;
     public static double spinUpTimeout = 3;
 
     public Launcher(HardwareMap hardwareMap){
