@@ -28,11 +28,22 @@ public class MeepMeepTesting {
                 .build();
 
 
-         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-62, 12, Math.toRadians(180)))
-//                 .stopAndAdd(shoot.close_fire())
-                         .setReversed(true).splineTo(new Vector2d(-24, 3), Math.toRadians(0))
-                 .setReversed(true).splineTo(new Vector2d(0, 36), Math.toRadians(0))
-                 .setReversed(true).splineTo(new Vector2d(24, 59), Math.toRadians(90))
+         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(61, 12, Math.toRadians(0)))
+//                 .stopAndAdd(launcher.close_fire())
+                 .lineToX(48)
+                 .turnTo(Math.toRadians(270))
+//                 .stopAndAdd(intake.startIntake())
+                 .splineTo(new Vector2d(60, -43), Math.toRadians(270))
+                 .lineToY(-63)
+                 .waitSeconds(3)
+                 .setReversed(true).splineTo(new Vector2d(44, -44), Math.toRadians(150))
+//                 .stopAndAdd(intake.stopIntake())
+                .setReversed(false).splineTo(new Vector2d(50, -48), Math.toRadians(320))
+                 .setReversed(true).splineTo(new Vector2d(0, -34), Math.toRadians(180))
+                 .splineTo(new Vector2d(-30, -34), Math.toRadians(180))
+                 .splineTo(new Vector2d(-44, -54), Math.toRadians(230))
+                 .turn(Math.toRadians(180))
+//                 .stopAndAdd(launcher.close_fire());
                          .build()
          );
 
@@ -42,21 +53,9 @@ public class MeepMeepTesting {
                  .build();
 
         bot2.runAction(bot2.getDrive().actionBuilder(new Pose2d(62, -12, 0))
-                //.lineToX(61)
-//                .stopAndAdd(shoot.close_fire())
-                .lineToX(36)
-                .turn(Math.toRadians(-90))
-                .splineTo(new Vector2d(32, -42), Math.toRadians(270), new TranslationalVelConstraint(20))
-                .splineTo(new Vector2d(46,-59.5), Math.toRadians(0))
-//                .stopAndAdd(intake.startIntake())
-                .lineToX(61)
-                .waitSeconds(.75)
-//                .stopAndAdd(intake.stopIntake())
-                .setReversed(true).splineTo(new Vector2d(30,-47), Math.toRadians(150))
-                .setReversed(false).splineTo(new Vector2d(50, -48), Math.toRadians(320),  new TranslationalVelConstraint(20))
-//                .stopAndAdd(shoot.soft_fire())
-                .setReversed(true).splineTo(new Vector2d(0,-42), Math.toRadians(180))
-                .splineTo(new Vector2d(-24, -59), Math.toRadians(270), new TranslationalVelConstraint(60))
+                .setReversed(true).splineTo(new Vector2d(24, -36), Math.toRadians(180))
+                .setReversed(true).splineTo(new Vector2d(-0, -36), Math.toRadians(180))
+                .setReversed(true).splineTo(new Vector2d(-48, -59), Math.toRadians(270))
                 .build()
         );
 

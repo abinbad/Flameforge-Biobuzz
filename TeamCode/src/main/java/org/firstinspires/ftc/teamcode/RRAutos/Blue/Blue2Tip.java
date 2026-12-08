@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.tuning.RobotGeometry;
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 
+@Disabled
 @Autonomous (name = "blue 2 tip")
 public class Blue2Tip extends LinearOpMode {
 
@@ -44,7 +46,7 @@ public class Blue2Tip extends LinearOpMode {
                 .splineTo(new Vector2d(0,48), Math.toRadians(0))
                 .splineTo(new Vector2d(46, 52), Math.toRadians(50))
                 .turn(Math.toRadians(180))
-                 .stopAndAdd(shoot.soft_fire())
+                 .stopAndAdd(shoot.close_fire())
                 .build();
 
         Actions.runBlocking(new SequentialAction(path));

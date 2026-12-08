@@ -6,13 +6,15 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.tuning.RobotGeometry;
 import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 
-@Autonomous (name = "Red: Hive Down Park")
+@Disabled
+@Autonomous (name = "Red: Hive Down Shoot and Park")
 public class SHOOTRedHiveDown extends LinearOpMode {
 
     @Override

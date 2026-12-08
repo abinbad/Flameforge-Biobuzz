@@ -73,11 +73,16 @@ public class BioBuzzStarterBotTeleop extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int CLOSE_TARGET_VELOCITY = 1200;
-    public final int CLOSE_MIN_VELOCITY = 1200;
+    /*
+     * Speed and Angular Velocity variables (configured to be faster)
+     */
+    public double speed = 1.25; // Speed multiplier for drivetrain
 
-    public final int FAR_TARGET_VELOCITY = 1275;
-    public final int FAR_MIN_VELOCITY = 1225;
+    public final int CLOSE_TARGET_VELOCITY = 1450;
+    public final int CLOSE_MIN_VELOCITY = 1400;
+
+    public final int FAR_TARGET_VELOCITY = 1550;
+    public final int FAR_MIN_VELOCITY = 1500;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -215,6 +220,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
          */
         launch();
         handleBlocker();
+        outtake();
 
         /*
          * Here we set our intake motor and servos to their intake power. The order of operations
@@ -243,14 +249,24 @@ public class BioBuzzStarterBotTeleop extends OpMode {
     }
 
     void arcadeDrive(double forward, double rotate) {
-        leftPower = forward + rotate;
-        rightPower = forward - rotate;
+        leftPower = (forward + rotate) * speed;
+        rightPower = (forward - rotate) * speed;
+
+        // Clamp power values between -1.0 and 1.0
+        leftPower = Math.max(-1.0, Math.min(1.0, leftPower));
+        rightPower = Math.max(-1.0, Math.min(1.0, rightPower));
 
         /*
          * Send calculated power to motors
          */
         leftDrive.setPower(leftPower);
         rightDrive.setPower(rightPower);
+    }
+
+    void outtake() {
+        if (intakePower == -1){
+            windmillServo.setPower(1);
+        }
     }
 
     void launch() {

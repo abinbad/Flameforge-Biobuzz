@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.tuning.RobotGeometry;
 import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 
+@Disabled
 @Autonomous (name = "Red: 1 Hive Tip")
 public class Red1Tip extends LinearOpMode {
 
@@ -42,7 +44,7 @@ public class Red1Tip extends LinearOpMode {
                  .stopAndAdd(intake.stopIntake())
                 .setReversed(true).splineTo(new Vector2d(30,-47), Math.toRadians(150))
                 .setReversed(false).splineTo(new Vector2d(50, -48), Math.toRadians(320),  new TranslationalVelConstraint(20))
-                .stopAndAdd(shoot.soft_fire())
+                .stopAndAdd(shoot.close_fire())
                 .setReversed(true).splineTo(new Vector2d(0,-42), Math.toRadians(180))
                 .splineTo(new Vector2d(-24, -59), Math.toRadians(270), new TranslationalVelConstraint(60))
                 .build();

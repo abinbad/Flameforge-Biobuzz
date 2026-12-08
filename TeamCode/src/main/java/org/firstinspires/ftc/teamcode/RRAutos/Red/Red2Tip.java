@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.tuning.RobotGeometry;
@@ -14,7 +15,8 @@ import org.firstinspires.ftc.teamcode.tuning.TankDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 
-@Autonomous (name = "red2tip")
+@Disabled
+@Autonomous (name = "Red: 2 Shot Auto")
 public class Red2Tip extends LinearOpMode {
 
     @Override
@@ -24,7 +26,7 @@ public class Red2Tip extends LinearOpMode {
         Pose2d beginPose = RobotGeometry.pivotFromCenter(new Pose2d(61, -12, Math.toRadians(0)));
 
         TankDrive drive = new TankDrive(hardwareMap, beginPose);
-        
+
         Launcher shoot = new Launcher(hardwareMap);
         Intake intake = new Intake(hardwareMap);
 
@@ -46,7 +48,7 @@ public class Red2Tip extends LinearOpMode {
                 .splineTo(new Vector2d(-30,-34), Math.toRadians(180))
                 .splineTo(new Vector2d(-46, -56), Math.toRadians(230))
                 .turn(Math.toRadians(180))
-                 .stopAndAdd(shoot.soft_fire())
+                 .stopAndAdd(shoot.close_fire())
                 .build();
 
         Actions.runBlocking(new SequentialAction(path));
